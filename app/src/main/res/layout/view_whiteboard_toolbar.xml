@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toolbarScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F0F0">
+
+    <LinearLayout
+        android:id="@+id/toolbarRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingVertical="20dp"
+        android:gravity="center_horizontal">
+
+        <!-- TOOLS -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tools"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnFreeHand"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/free_hand_ic"/>
+
+        <ImageButton
+            android:id="@+id/btnBrush"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/brush_ic"/>
+
+        <ImageButton
+            android:id="@+id/btnEraser"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/eraser_ic"/>
+
+        <ImageButton
+            android:id="@+id/btnShape"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/shapes_ic"/>
+
+        <ImageButton
+            android:id="@+id/btnText"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/text_ic"/>
+
+        <!-- COLORS -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/colorsLabel"
+            android:text="Colors"
+            style="@style/TextAppearance.Material3.BodyLarge"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/colorContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone"/>
+
+        <!-- SHAPES -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/shapesLabel"
+            android:text="Shapes"
+            style="@style/TextAppearance.Material3.BodyLarge"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnLine"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/line_ic"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnCircle"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/circle_ic"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnRect"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/square_ic"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnPolygon"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/pentagon_ic"
+            android:visibility="gone"/>
+
+        <!-- STROKE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/strokeLabel"
+            android:text="Stroke"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <SeekBar
+            android:id="@+id/strokeSeek"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:max="30"/>
+
+        <!-- CLEAR -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnClear"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/delete_ic"/>
+
+        <!-- UNDO / REDO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Undo"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnUndo"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/undo_ic"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Redo"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnRedo"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/redo_ic"/>
+
+        <!-- FILE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Open"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnOpen"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/file_open_ic"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnSave"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/save_file_ic"/>
+
+        <!-- SHARE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Share"
+            android:layout_marginBottom="6dp"
+            style="@style/TextAppearance.Material3.BodyLarge"/>
+
+        <ImageButton
+            android:id="@+id/btnShare"
+            style="@style/ToolbarButton"
+            android:contentDescription="TODO"
+            android:src="@drawable/share_ic"/>
+
+    </LinearLayout>
+</ScrollView>
