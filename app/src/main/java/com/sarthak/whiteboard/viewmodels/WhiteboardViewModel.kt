@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sarthak.whiteboard.models.DrawItem
+import com.sarthak.whiteboard.models.ResizeHandle
 import com.sarthak.whiteboards.models.Point
 import com.sarthak.whiteboards.models.ShapeModel
 import com.sarthak.whiteboards.models.ShapeType
@@ -37,6 +38,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+import kotlin.math.max
+import kotlin.math.min
 
 @HiltViewModel
 class WhiteboardViewModel @Inject constructor(private val storageServices: WhiteBoardSavingServices): ViewModel() {
@@ -65,6 +68,10 @@ class WhiteboardViewModel @Inject constructor(private val storageServices: White
 
     var scale: Float = 1f
     var offset: Offset = Offset.Zero
+
+    var selectedItemIndex: Int? = null
+    var activeResizeHandle: ResizeHandle? = null
+
 
     fun startEraser(point: Point) {
         currentEraserPoints = mutableListOf(point)
@@ -217,7 +224,8 @@ class WhiteboardViewModel @Inject constructor(private val storageServices: White
 
     fun refreshSavedFiles() {
         viewModelScope.launch {
-            _savedFiles.value = storageServices.getAll()
+            val files = storageServices.getAll()
+            _savedFiles.value = files
         }
     }
 
@@ -264,6 +272,77 @@ class WhiteboardViewModel @Inject constructor(private val storageServices: White
                 Intent.createChooser(share, "Share Whiteboard")
             )
         }
+    }
+
+    fun moveItem(index: Int, dx: Float, dy: Float) {
+        _uiState.update { state ->
+            val items = state.drawItems.toMutableList()
+
+            items[index] = when (val item = items[index]) {
+                is DrawItem.Shape -> item.copy(
+                    shape = item.shape.copy(
+                        topLeft = Point(item.shape.topLeft.x + dx, item.shape.topLeft.y + dy),
+                        bottomRight = Point(item.shape.bottomRight.x + dx, item.shape.bottomRight.y + dy)
+                    )
+                )
+
+                is DrawItem.Text -> item.copy(
+                    text = item.text.copy(
+                        position = Point(item.text.position.x + dx, item.text.position.y + dy)
+                    )
+                )
+
+                else -> item
+            }
+
+            state.copy(drawItems = items)
+        }
+    }
+
+    fun resizeShape(index: Int, dx: Float, dy: Float) {
+        val handle = activeResizeHandle ?: return
+
+        _uiState.update { state ->
+            val items = state.drawItems.toMutableList()
+            val item = items[index] as? DrawItem.Shape ?: return@update state
+
+            val shape = item.shape
+            val newShape = when (handle) {
+                ResizeHandle.TOP_LEFT -> shape.copy(
+                    topLeft = Point(shape.topLeft.x + dx, shape.topLeft.y + dy)
+                )
+
+                ResizeHandle.TOP_RIGHT -> shape.copy(
+                    topLeft = Point(shape.topLeft.x, shape.topLeft.y + dy),
+                    bottomRight = Point(shape.bottomRight.x + dx, shape.bottomRight.y)
+                )
+
+                ResizeHandle.BOTTOM_LEFT -> shape.copy(
+                    topLeft = Point(shape.topLeft.x + dx, shape.topLeft.y),
+                    bottomRight = Point(shape.bottomRight.x, shape.bottomRight.y + dy)
+                )
+
+                ResizeHandle.BOTTOM_RIGHT -> shape.copy(
+                    bottomRight = Point(shape.bottomRight.x + dx, shape.bottomRight.y + dy)
+                )
+            }
+
+            items[index] = item.copy(shape = newShape)
+            state.copy(drawItems = items)
+        }
+    }
+
+    fun deleteItem(index: Int) {
+        _uiState.update { state ->
+            val items = state.drawItems.toMutableList()
+            if (index in items.indices) {
+                items.removeAt(index)
+            }
+            state.copy(drawItems = items)
+        }
+
+        selectedItemIndex = null
+        saveCurrentStateToUndoStack()
     }
 
 }

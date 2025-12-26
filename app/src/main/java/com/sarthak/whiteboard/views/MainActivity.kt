@@ -76,9 +76,14 @@ class MainActivity : AppCompatActivity() {
 
         val drawer = SavedFileDrawerView(
             context = this,
-            onFileClick = { viewModel.loadFile(it) },
+            onFileClick = {
+                viewModel.loadFile(it)
+                closeDrawer()
+            },
             onDismiss = { closeDrawer() }
-        )
+        ).apply {
+            submitList(viewModel.savedFiles.value)
+        }
 
         binding.savedFileDrawerContainer.removeAllViews()
         binding.savedFileDrawerContainer.addView(drawer)
